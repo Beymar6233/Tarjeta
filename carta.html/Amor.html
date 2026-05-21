@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Ti, Mi Amor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;500&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        /* Reset básico */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+            color: white;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        /* Fondo con estrellas brillando */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s infinite;
+        }
+
+        /* Contenedor principal */
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border-radius: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 50px 40px;
+            max-width: 700px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5),
+                        inset 0 0 60px rgba(255, 255, 255, 0.05);
+            animation: fadeIn 1.8s ease-out;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Decoración superior */
+        .decoration-top {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            font-size: 2rem;
+            margin-bottom: 15px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Corona/Diademas */
+        .crown {
+            font-size: 4rem;
+            filter: drop-shadow(0 0 10px gold);
+        }
+
+        /* Título */
+        .sub-title {
+            font-size: 1.1rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: #ff9aac;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        /* Marco de fotos - ESTILO NUEVO */
+        .photos-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+
+        .photo-frame {
+            width: 120px;
+            height: 120px;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.5s ease;
+            cursor: pointer;
+        }
+
+        .photo-frame:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 15px 40px rgba(255, 154, 172, 0.5);
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .photo-frame .placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.5rem;
+        }
+
+        /* Mensaje principal */
+        .message {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3rem;
+            line-height: 1.4;
+            color: #fff;
+            text-shadow: 0 0 20px rgba(255, 154, 172, 0.5);
+            margin-bottom: 20px;
+        }
+
+        /* Texto de perdón */
+        .forgiveness-text {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            color: #e0e0e0;
+            margin: 25px 0;
+            font-weight: 300;
+        }
+
+        .highlight {
+            color: #ff9aac;
+            font-weight: 500;
+            font-size: 1.3rem;
+        }
+
+        /* Corazón grande decorativo */
+        .decorative-heart {
+            font-size: 4rem;
+            margin: 20px 0;
+            animation: heartbeat 1.5s infinite;
+            cursor: pointer;
+            filter: drop-shadow(0 0 15px #ff4757);
+            transition: all 0.3s ease;
+        }
+
+        .decorative-heart:hover {
+            transform: scale(1.2);
+        }
+
+        /* Botones hermosos */
+        .btn-container {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            font-size: 1rem;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-love {
+            background: linear-gradient(45deg, #ff4757, #ff6b81);
+            color: white;
+            box-shadow: 0 10px 25px rgba(255, 71, 87, 0.4);
+        }
+
+        .btn-love:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(255, 71, 87, 0.6);
+        }
+
+        .btn-forgive {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .btn-forgive:hover {
+            background: white;
+            color: #302b63;
+            transform: translateY(-3px);
+        }
+
+        /* Firma elegante */
+        .signature {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            margin-top: 25px;
+            color: #ff9aac;
+        }
+
+        /* Mensaje oculto especial */
+        .secret-message {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            display: none;
+            animation: reveal 0.5s ease;
+        }
+
+        .secret-message.show {
+            display: block;
+        }
+
+        /* Efectos flotantes */
+        .floating-element {
+            position: fixed;
+            font-size: 2rem;
+            pointer-events: none;
+            z-index: 2;
+            animation: fall linear infinite;
+        }
+
+        /* Animaciones */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.15); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        @keyframes fall {
+            0% { 
+                transform: translateY(-10vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 1; }
+            100% { 
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes reveal {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .message {
+                font-size: 2rem;
+            }
+            .forgiveness-text {
+                font-size: 1rem;
+            }
+            .card {
+                padding: 35px 20px;
+            }
+            .photo-frame {
+                width: 100px;
+                height: 100px;
+            }
+            .crown {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Estrellas de fondo -->
+    <div class="stars" id="stars"></div>
+
+    <div class="card">
+        <!-- Decoración superior -->
+        <div class="decoration-top">
+            <span>✨</span>
+            <span class="crown">👑</span>
+            <span>✨</span>
+        </div>
+        
+        <div class="sub-title">Para ti, mi princesa 👑</div>
+        
+        <!-- Marco de fotos - ¡PON AQUÍ TUS FOTOS! -->
+        <div class="photos-container">
+            <!-- Foto 1: PON AQUÍ TU FOTO DE ELLA -->
+            <div class="photo-frame" onclick="createHearts(3)">
+                <img src="img\WhatsApp Image 2026-05-21 at 4.28.51 PM.jpeg" alt="Nosotros">
+            </div>
+            
+            <!-- Foto 2: PON AQUÍ TU FOTO -->
+            <div class="photo-frame" onclick="createHearts(3)">
+                <img src="img\WhatsApp Image 2026-05-21 at 4.26.10 PM.jpeg" alt="Nosotros">
+            </div>
+            
+            <!-- Foto 3: PON AQUÍ FOTO DE LOS DOS -->
+            <div class="photo-frame" onclick="createHearts(3)">
+                <img src="img\WhatsApp Image 2026-05-21 at 4.26.51 PM.jpeg" alt="Nosotros">
+            </div>
+        </div>
+        
+        <!-- Mensaje principal -->
+        <div class="message">
+            Rosana, mi amor,<br>
+            estoy muy enamorado de ti<br>
+            y siempre te amaré.<br>
+            Se que no soy el mejor novio<br>
+            creeme que por ti trato de<br>
+            mejorar siempre.
+        </div>
+        
+        <!-- Texto especial -->
+        <div class="forgiveness-text">
+            Estos han sido los <span class="highlight">3 mejores años</span> de mi vida 💕<br>
+            Desde el <span class="highlight">19 de abril de 2023</span><br>
+            eres mi todo.<br>
+            <span class="highlight">Te amo más de lo que puedo expresar ❤️</span>
+        </div>
+        
+        <!-- Corazón decorativo -->
+        <div class="decorative-heart" onclick="showSecretLove()">
+            💖
+        </div>
+        
+        <!-- Botones -->
+        <div class="btn-container">
+            <button class="btn btn-love" onclick="showLove()">
+                💖 TE AMO
+            </button>
+            <button class="btn btn-forgive" onclick="askForgiveness()">
+                💕 PERDONAME 
+            </button>
+        </div>
+        
+        <!-- Mensaje oculto -->
+        <div class="secret-message" id="secretMessage">
+            <div style="font-size: 2rem;">💕</div>
+            <div style="font-family: 'Great Vibes', cursive; font-size: 1.8rem;">
+                Rosana, gracias por amarme y estar siempre conmigo.<br>
+                Prometo estar siempre para ti,<br>
+                en las buenas y en las malas.<br>
+                Eres lo mejor que me ha pasado en la vida 🥺💖
+            </div>
+        </div>
+        
+        <!-- Firma -->
+        <div class="signature">
+            Con todo mi amor, para ti 💕
+        </div>
+    </div>
+
+    <script>
+        // 1. Crear estrellas en el fondo
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            for (let i = 0; i < 50; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.width = Math.random() * 3 + 1 + 'px';
+                star.style.height = star.style.width;
+                star.style.animationDuration = (Math.random() * 2 + 1) + 's';
+                star.style.animationDelay = Math.random() * 2 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+        createStars();
+
+        // 2. Mostrar mensaje de amor especial
+        function showLove() {
+            alert("💕 TE AMO ROSANA 💕\n\nEres lo mejor que me ha pasado en la vida.\nEstoy muy agradecido de tenerte.\nEstos 3 años han sido los mejores de mi vida 🥺💖");
+            createHearts(15);
+            createRoses(10);
+        }
+
+        // 3. Pedir perdón de manera especial
+        function askForgiveness() {
+            const messages = [
+                "🥺 Rosana, eres mi todo...",
+                "💕 Gracias por amarme tal como soy",
+                "❤️ Prometo cuidarte siempre",
+                "🥺💕 Eres lo más importante para mí"
+            ];
+            const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+            alert(randomMsg);
+            createRoses(15);
+        }
+
+        // 4. Mensaje oculto del corazón
+        function showSecretLove() {
+            const secretMsg = document.getElementById('secretMessage');
+            secretMsg.classList.toggle('show');
+            createHearts(10);
+            createRoses(5);
+        }
+
+        // 5. Crear corazones cayendo
+        function createHearts(count) {
+            const emojis = ['💖', '💕', '💗', '❤️', '💘'];
+            for (let i = 0; i < count; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('floating-element');
+                heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                heart.style.animationDelay = Math.random() * 1 + 's';
+                heart.style.fontSize = (Math.random() * 1.5 + 1) + 'rem';
+                document.body.appendChild(heart);
+                
+                setTimeout(() => heart.remove(), 5000);
+            }
+        }
+
+        // 6. Crear rosas cayendo
+        function createRoses(count) {
+            for (let i = 0; i < count; i++) {
+                const rose = document.createElement('div');
+                rose.classList.add('floating-element');
+                rose.innerText = '🌹';
+                rose.style.left = Math.random() * 100 + 'vw';
+                rose.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                rose.style.animationDelay = Math.random() * 2 + 's';
+                document.body.appendChild(rose);
+                
+                setTimeout(() => rose.remove(), 6000);
+            }
+        }
+
+        // Crear algunos efectos inicialmente
+        setTimeout(() => {
+            createHearts(5);
+            createRoses(3);
+        }, 1500);
+    </script>
+</body>
+</html>
